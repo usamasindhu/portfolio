@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --font-display: var(--font-mono);
+
+  --bg: #0a0a0a;
+  --bg-soft: #111111;
+  --accent-primary: #00d4ff;
+  --accent-secondary: #7c3aed;
+  --accent-tertiary: #ff6b6b;
+  --ink: #ffffff;
+  --ink-soft: #a0a0a0;
+  --ink-muted: #666666;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  html,
+  body {
+    padding: 0;
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-x: none;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(0, 212, 255, 0.08), transparent 45%),
+      radial-gradient(circle at 82% 88%, rgba(124, 58, 237, 0.1), transparent 45%),
+      var(--bg);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: rgba(0, 212, 255, 0.35);
+    color: #fff;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Focus ring for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/10 bg-bg-panel/85 backdrop-blur-xl shadow-panel;
+  }
+
+  .neon-text {
+    text-shadow:
+      0 0 8px currentColor,
+      0 0 22px currentColor;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/15
+      bg-white/5 px-4 py-2 font-mono text-sm text-ink transition
+      hover:border-neon-cyan/70 hover:bg-white/10 hover:shadow-neon
+      focus-visible:border-neon-cyan disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply border-neon-cyan/60 bg-neon-cyan/15 text-white hover:bg-neon-cyan/25;
+  }
+
+  .tag {
+    @apply rounded-md border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-xs text-ink-soft;
+  }
+}
+
+/* Scanline / CRT overlay toggled by the `crt` body class. */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0),
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.16) 3px,
+      rgba(0, 0, 0, 0) 4px
+    );
+  mix-blend-mode: multiply;
+}
+
+body.crt .crt-overlay {
+  opacity: 1;
+}
+
+body.crt .crt-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+/* Utility: thin custom scrollbar inside panels */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 212, 255, 0.4) transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.35);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
